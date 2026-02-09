@@ -1,6 +1,6 @@
 import java.util.Random;
-import java.util.HashMap;
-public class Main {
+
+public class Shuffle{
     static Random rand = new Random();
 
     public static void main(String[] args) {
@@ -14,7 +14,7 @@ public class Main {
 
     static void printArray(int[] A) {
         for (int x : A) {
-            System.out.println(x + " ");
+            System.out.print(x + " ");
         }
         System.out.println();
     }
@@ -43,14 +43,32 @@ public class Main {
         return shuffled;
     }
     static int[] biasedshuffle(int N){
-        int[] shuffle=new int[N];
-        for(int i =0; i<N;i++){
-            int r = rand.nextInt();
-            int temp= shuffle[i];
-            shuffle[i]=shuffle[r];
-            shuffle[r]=temp;
+        int[] shuffled=new int[N];
+        for(int i =0; i<N;i++) {
+            shuffled[i] = i + 1;
         }
-        return shuffle;
+        for(int i=0;i<N;i++){
+            int r = rand.nextInt(N);
+            int temp= shuffled[i];
+            shuffled[i]=shuffled[r];
+            shuffled[r]=temp;
+        }
+        return shuffled;
+    }
+    static int[] shuffle(int N){
+        int[] B = new int[N];
+        for(int i=0; i<N;i++){
+            B[i]=i+1;
+        }
+        int b =0;
+        while(b<N){
+            int r=b+rand.nextInt(N-b);
+            int temp=B[b];
+            B[b]=B[r];
+            B[r]=temp;
+            b++;
+        }
+        return B;
     }
 
 }
